@@ -2,6 +2,9 @@ package org.rosterleague.servlet;
 
 import java.io.*;
 import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Map;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.http.*;
@@ -10,6 +13,7 @@ import org.rosterleague.common.LeagueDetails;
 import org.rosterleague.common.PlayerDetails;
 import org.rosterleague.common.Request;
 import org.rosterleague.common.TeamDetails;
+import org.rosterleague.entities.Match;
 
 @WebServlet(name = "mainServlet", value = "/")
 public class MainServlet extends HttpServlet {
@@ -27,6 +31,7 @@ public class MainServlet extends HttpServlet {
 
         getSomeInfo();
         getMoreInfo();
+        matchesAndStandings();
         removeInfo();
     }
 
@@ -290,6 +295,65 @@ public class MainServlet extends HttpServlet {
 
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
+            ex.printStackTrace(printer);
+        }
+    }
+
+    private void matchesAndStandings() {
+        try {
+            List<PlayerDetails> playerList;
+            List<TeamDetails> teamList;
+            teamList = ejbRequest.getTeamsOfLeague("L1");
+
+            ejbRequest.addMatch(new Match("M1", "L1", "T1", "T2", 3, 3));
+            ejbRequest.addMatch(new Match("M2", "L1", "T2", "T5", 0, 0));
+            ejbRequest.addMatch(new Match("M3", "L1", "T1", "T5", 2, 3));
+            ejbRequest.addMatch(new Match("M4", "L1", "T5", "T2", 1, 2));
+            ejbRequest.addMatch(new Match("M5", "L1", "T2", "T5", 1, 0));
+            ejbRequest.addMatch(new Match("M6", "L1", "T1", "T5", 2, 2));
+            ejbRequest.addMatch(new Match("M7", "L1", "T5", "T2", 2, 1));
+            ejbRequest.addMatch(new Match("M8", "L1", "T5", "T1", 0, 1));
+            ejbRequest.addMatch(new Match("M9", "L1", "T1", "T5", 1, 3));
+
+            printer.println("All matches for team T1:");
+            for (Match m : ejbRequest.getMatchesByTeam("T1")) {
+                printer.println(m);
+            }
+            printer.println();
+
+            Map<String, Integer> points = new HashMap<>();
+            for (Match m : ejbRequest.getMatchesByLeague("L1")) {
+                int pointsForTeam1 = 0, pointsForTeam2 = 0;
+                if (m.getScoreTeam1() > m.getScoreTeam2())
+                    pointsForTeam1 = 3;
+                else if (m.getScoreTeam1() < m.getScoreTeam2())
+                    pointsForTeam2 = 3;
+                else { pointsForTeam1 = 1; pointsForTeam2 = 1; }
+
+                points.put(m.getTeam1Id(), points.getOrDefault(m.getTeam1Id(), 0) + pointsForTeam1);
+                points.put(m.getTeam2Id(), points.getOrDefault(m.getTeam2Id(), 0) + pointsForTeam2);
+            }
+
+            printer.println("Standings for league L1:");
+            List<Map.Entry<String, Integer>> scores = new ArrayList<>(points.entrySet());
+            scores.sort((a, b) -> b.getValue() - a.getValue());
+
+            for (Map.Entry<String, Integer> e : scores) {
+                for(TeamDetails t : teamList) {
+                    if(t.getId().equals(e.getKey())) {
+                        printer.println(e.getKey() + " - " + t.getName());
+                        printer.println("Score: " + e.getValue());
+                        break;
+                    }
+                }
+                printer.println("Players for team " + e.getKey());
+                playerList = ejbRequest.getPlayersOfTeam(e.getKey());
+                printDetailsList(playerList);
+            }
+            printer.println();
+
+        } catch (Exception ex) {
+            printer.println("Exception: " + ex.getMessage());
             ex.printStackTrace(printer);
         }
     }
