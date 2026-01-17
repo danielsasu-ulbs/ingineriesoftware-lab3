@@ -9,21 +9,34 @@ import java.util.Map;
 import jakarta.inject.Inject;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.rosterleague.common.LeagueDetails;
-import org.rosterleague.common.PlayerDetails;
-import org.rosterleague.common.Request;
-import org.rosterleague.common.TeamDetails;
+import org.rosterleague.common.LeagueDto;
+import org.rosterleague.common.MatchDto;
+import org.rosterleague.common.PlayerDto;
+import org.rosterleague.common.TeamDto;
+import org.rosterleague.ejb.*;
 import org.rosterleague.entities.Match;
 
 @WebServlet(name = "mainServlet", value = "/")
 public class MainServlet extends HttpServlet {
     @Inject
-    Request ejbRequest;
+    RequestBean requestBean;
+    
+    @Inject
+    LeagueBean leagueBean;
+    
+    @Inject
+    MatchBean matchBean;
+    
+    @Inject
+    PlayerBean playerBean;
+    
+    @Inject
+    TeamBean teamBean;
 
     PrintWriter printer;
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        ejbRequest.clearAllEntities();
+        requestBean.clearAllEntities();
         insertInfo();
 
         printer = response.getWriter();
@@ -38,137 +51,137 @@ public class MainServlet extends HttpServlet {
     private void insertInfo() {
         try {
             // Leagues
-            ejbRequest.createLeague(new LeagueDetails("L1", "Mountain", "Soccer"));
-            ejbRequest.createLeague(new LeagueDetails("L2", "Valley", "Basketball"));
-            ejbRequest.createLeague(new LeagueDetails("L3", "Foothills", "Soccer"));
-            ejbRequest.createLeague(new LeagueDetails("L4", "Alpine", "Snowboarding"));
+            leagueBean.createLeague(new LeagueDto("L1", "Mountain", "Soccer"));
+            leagueBean.createLeague(new LeagueDto("L2", "Valley", "Basketball"));
+            leagueBean.createLeague(new LeagueDto("L3", "Foothills", "Soccer"));
+            leagueBean.createLeague(new LeagueDto("L4", "Alpine", "Snowboarding"));
 
             // Teams
-            ejbRequest.createTeamInLeague(new TeamDetails("T1", "Honey Bees", "Visalia"), "L1");
-            ejbRequest.createTeamInLeague(new TeamDetails("T2", "Gophers", "Manteca"), "L1");
-            ejbRequest.createTeamInLeague(new TeamDetails("T5", "Crows", "Orland"), "L1");
+            teamBean.createTeamInLeague(new TeamDto("T1", "Honey Bees", "Visalia"), "L1");
+            teamBean.createTeamInLeague(new TeamDto("T2", "Gophers", "Manteca"), "L1");
+            teamBean.createTeamInLeague(new TeamDto("T5", "Crows", "Orland"), "L1");
 
-            ejbRequest.createTeamInLeague(new TeamDetails("T3", "Deer", "Bodie"), "L2");
-            ejbRequest.createTeamInLeague(new TeamDetails("T4", "Trout", "Truckee"), "L2");
+            teamBean.createTeamInLeague(new TeamDto("T3", "Deer", "Bodie"), "L2");
+            teamBean.createTeamInLeague(new TeamDto("T4", "Trout", "Truckee"), "L2");
 
-            ejbRequest.createTeamInLeague(new TeamDetails("T6", "Marmots", "Auburn"), "L3");
-            ejbRequest.createTeamInLeague(new TeamDetails("T7", "Bobcats", "Grass Valley"), "L3");
-            ejbRequest.createTeamInLeague(new TeamDetails("T8", "Beavers", "Placerville"), "L3");
+            teamBean.createTeamInLeague(new TeamDto("T6", "Marmots", "Auburn"), "L3");
+            teamBean.createTeamInLeague(new TeamDto("T7", "Bobcats", "Grass Valley"), "L3");
+            teamBean.createTeamInLeague(new TeamDto("T8", "Beavers", "Placerville"), "L3");
 
-            ejbRequest.createTeamInLeague(new TeamDetails("T9", "Penguins", "Incline Village"), "L4");
-            ejbRequest.createTeamInLeague(new TeamDetails("T10", "Land Otters", "Tahoe City"), "L4");
+            teamBean.createTeamInLeague(new TeamDto("T9", "Penguins", "Incline Village"), "L4");
+            teamBean.createTeamInLeague(new TeamDto("T10", "Land Otters", "Tahoe City"), "L4");
 
-            // Players, Team T1
-            ejbRequest.createPlayer("P1", "Phil Jones", "goalkeeper", 100.00);
-            ejbRequest.addPlayer("P1", "T1");
+            // Players, TeamDto T1
+            playerBean.createPlayer("P1", "Phil Jones", "goalkeeper", 100.00);
+            playerBean.addPlayer("P1", "T1");
 
-            ejbRequest.createPlayer("P2", "Alice Smith", "defender", 505.00);
-            ejbRequest.addPlayer("P2", "T1");
+            playerBean.createPlayer("P2", "Alice Smith", "defender", 505.00);
+            playerBean.addPlayer("P2", "T1");
 
-            ejbRequest.createPlayer("P3", "Bob Roberts", "midfielder", 65.00);
-            ejbRequest.addPlayer("P3", "T1");
+            playerBean.createPlayer("P3", "Bob Roberts", "midfielder", 65.00);
+            playerBean.addPlayer("P3", "T1");
 
-            ejbRequest.createPlayer("P4", "Grace Phillips", "forward", 100.00);
-            ejbRequest.addPlayer("P4", "T1");
+            playerBean.createPlayer("P4", "Grace Phillips", "forward", 100.00);
+            playerBean.addPlayer("P4", "T1");
 
-            ejbRequest.createPlayer("P5", "Barney Bold", "defender", 100.00);
-            ejbRequest.addPlayer("P5", "T1");
+            playerBean.createPlayer("P5", "Barney Bold", "defender", 100.00);
+            playerBean.addPlayer("P5", "T1");
 
-            // Players, Team T2
-            ejbRequest.createPlayer("P6", "Ian Carlyle", "goalkeeper", 555.00);
-            ejbRequest.addPlayer("P6", "T2");
+            // Players, TeamDto T2
+            playerBean.createPlayer("P6", "Ian Carlyle", "goalkeeper", 555.00);
+            playerBean.addPlayer("P6", "T2");
 
-            ejbRequest.createPlayer("P7", "Rebecca Struthers", "midfielder", 777.00);
-            ejbRequest.addPlayer("P7", "T2");
+            playerBean.createPlayer("P7", "Rebecca Struthers", "midfielder", 777.00);
+            playerBean.addPlayer("P7", "T2");
 
-            ejbRequest.createPlayer("P8", "Anne Anderson", "forward", 65.00);
-            ejbRequest.addPlayer("P8", "T2");
+            playerBean.createPlayer("P8", "Anne Anderson", "forward", 65.00);
+            playerBean.addPlayer("P8", "T2");
 
-            ejbRequest.createPlayer("P9", "Jan Wesley", "defender", 100.00);
-            ejbRequest.addPlayer("P9", "T2");
+            playerBean.createPlayer("P9", "Jan Wesley", "defender", 100.00);
+            playerBean.addPlayer("P9", "T2");
 
-            ejbRequest.createPlayer("P10", "Terry Smithson", "midfielder", 100.00);
-            ejbRequest.addPlayer("P10", "T2");
+            playerBean.createPlayer("P10", "Terry Smithson", "midfielder", 100.00);
+            playerBean.addPlayer("P10", "T2");
 
-            // Players, Team T3
-            ejbRequest.createPlayer("P11", "Ben Shore", "point guard", 188.00);
-            ejbRequest.addPlayer("P11", "T3");
+            // Players, TeamDto T3
+            playerBean.createPlayer("P11", "Ben Shore", "point guard", 188.00);
+            playerBean.addPlayer("P11", "T3");
 
-            ejbRequest.createPlayer("P12", "Chris Farley", "shooting guard", 577.00);
-            ejbRequest.addPlayer("P12", "T3");
+            playerBean.createPlayer("P12", "Chris Farley", "shooting guard", 577.00);
+            playerBean.addPlayer("P12", "T3");
 
-            ejbRequest.createPlayer("P13", "Audrey Brown", "small forward", 995.00);
-            ejbRequest.addPlayer("P13", "T3");
+            playerBean.createPlayer("P13", "Audrey Brown", "small forward", 995.00);
+            playerBean.addPlayer("P13", "T3");
 
-            ejbRequest.createPlayer("P14", "Jack Patterson", "power forward", 100.00);
-            ejbRequest.addPlayer("P14", "T3");
+            playerBean.createPlayer("P14", "Jack Patterson", "power forward", 100.00);
+            playerBean.addPlayer("P14", "T3");
 
-            ejbRequest.createPlayer("P15", "Candace Lewis", "point guard", 100.00);
-            ejbRequest.addPlayer("P15", "T3");
+            playerBean.createPlayer("P15", "Candace Lewis", "point guard", 100.00);
+            playerBean.addPlayer("P15", "T3");
 
-            // Players, Team T4
-            ejbRequest.createPlayer("P16", "Linda Berringer", "point guard", 844.00);
-            ejbRequest.addPlayer("P16", "T4");
+            // Players, TeamDto T4
+            playerBean.createPlayer("P16", "Linda Berringer", "point guard", 844.00);
+            playerBean.addPlayer("P16", "T4");
 
-            ejbRequest.createPlayer("P17", "Bertrand Morris", "shooting guard", 452.00);
-            ejbRequest.addPlayer("P17", "T4");
+            playerBean.createPlayer("P17", "Bertrand Morris", "shooting guard", 452.00);
+            playerBean.addPlayer("P17", "T4");
 
-            ejbRequest.createPlayer("P18", "Nancy White", "small forward", 833.00);
-            ejbRequest.addPlayer("P18", "T4");
+            playerBean.createPlayer("P18", "Nancy White", "small forward", 833.00);
+            playerBean.addPlayer("P18", "T4");
 
-            ejbRequest.createPlayer("P19", "Billy Black", "power forward", 444.00);
-            ejbRequest.addPlayer("P19", "T4");
+            playerBean.createPlayer("P19", "Billy Black", "power forward", 444.00);
+            playerBean.addPlayer("P19", "T4");
 
-            ejbRequest.createPlayer("P20", "Jodie James", "point guard", 100.00);
-            ejbRequest.addPlayer("P20", "T4");
+            playerBean.createPlayer("P20", "Jodie James", "point guard", 100.00);
+            playerBean.addPlayer("P20", "T4");
 
-            // Players, Team T5
-            ejbRequest.createPlayer("P21", "Henry Shute", "goalkeeper", 205.00);
-            ejbRequest.addPlayer("P21", "T5");
+            // Players, TeamDto T5
+            playerBean.createPlayer("P21", "Henry Shute", "goalkeeper", 205.00);
+            playerBean.addPlayer("P21", "T5");
 
-            ejbRequest.createPlayer("P22", "Janice Walker", "defender", 857.00);
-            ejbRequest.addPlayer("P22", "T5");
+            playerBean.createPlayer("P22", "Janice Walker", "defender", 857.00);
+            playerBean.addPlayer("P22", "T5");
 
-            ejbRequest.createPlayer("P23", "Wally Hendricks", "midfielder", 748.00);
-            ejbRequest.addPlayer("P23", "T5");
+            playerBean.createPlayer("P23", "Wally Hendricks", "midfielder", 748.00);
+            playerBean.addPlayer("P23", "T5");
 
-            ejbRequest.createPlayer("P24", "Gloria Garber", "forward", 777.00);
-            ejbRequest.addPlayer("P24", "T5");
+            playerBean.createPlayer("P24", "Gloria Garber", "forward", 777.00);
+            playerBean.addPlayer("P24", "T5");
 
-            ejbRequest.createPlayer("P25", "Frank Fletcher", "defender", 399.00);
-            ejbRequest.addPlayer("P25", "T5");
+            playerBean.createPlayer("P25", "Frank Fletcher", "defender", 399.00);
+            playerBean.addPlayer("P25", "T5");
 
-            // Players, Team T9
-            ejbRequest.createPlayer("P30", "Lakshme Singh", "downhill", 450.00);
-            ejbRequest.addPlayer("P30", "T9");
+            // Players, TeamDto T9
+            playerBean.createPlayer("P30", "Lakshme Singh", "downhill", 450.00);
+            playerBean.addPlayer("P30", "T9");
 
-            ejbRequest.createPlayer("P31", "Mariela Prieto", "freestyle", 420.00);
-            ejbRequest.addPlayer("P31", "T9");
+            playerBean.createPlayer("P31", "Mariela Prieto", "freestyle", 420.00);
+            playerBean.addPlayer("P31", "T9");
 
-            // Players, Team T10
-            ejbRequest.createPlayer("P32", "Soren Johannsen", "freestyle", 375.00);
-            ejbRequest.addPlayer("P32", "T10");
+            // Players, TeamDto T10
+            playerBean.createPlayer("P32", "Soren Johannsen", "freestyle", 375.00);
+            playerBean.addPlayer("P32", "T10");
 
-            ejbRequest.createPlayer("P33", "Andre Gerson", "freestyle", 396.00);
-            ejbRequest.addPlayer("P33", "T10");
+            playerBean.createPlayer("P33", "Andre Gerson", "freestyle", 396.00);
+            playerBean.addPlayer("P33", "T10");
 
-            ejbRequest.createPlayer("P34", "Zoria Lepsius", "downhill", 431.00);
-            ejbRequest.addPlayer("P34", "T10");
+            playerBean.createPlayer("P34", "Zoria Lepsius", "downhill", 431.00);
+            playerBean.addPlayer("P34", "T10");
 
             // Players, no team
-            ejbRequest.createPlayer("P26", "Hobie Jackson", "pitcher", 582.00);
-            ejbRequest.createPlayer("P27", "Melinda Kendall", "catcher", 677.00);
+            playerBean.createPlayer("P26", "Hobie Jackson", "pitcher", 582.00);
+            playerBean.createPlayer("P27", "Melinda Kendall", "catcher", 677.00);
 
-            // Players, multiple teams
-            ejbRequest.createPlayer("P28", "Constance Adams", "substitute", 966.00);
-            ejbRequest.addPlayer("P28", "T1");
-            ejbRequest.addPlayer("P28", "T3");
+            // Players, multiple teamDtos
+            playerBean.createPlayer("P28", "Constance Adams", "substitute", 966.00);
+            playerBean.addPlayer("P28", "T1");
+            playerBean.addPlayer("P28", "T3");
 
             // Adding existing players to second soccer league
-            ejbRequest.addPlayer("P24", "T6");
-            ejbRequest.addPlayer("P21", "T6");
-            ejbRequest.addPlayer("P9", "T6");
-            ejbRequest.addPlayer("P7", "T5");
+            playerBean.addPlayer("P24", "T6");
+            playerBean.addPlayer("P21", "T6");
+            playerBean.addPlayer("P9", "T6");
+            playerBean.addPlayer("P7", "T5");
 
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
@@ -178,28 +191,28 @@ public class MainServlet extends HttpServlet {
 
     private void getSomeInfo() {
         try {
-            List<PlayerDetails> playerList;
-            List<TeamDetails> teamList;
-            List<LeagueDetails> leagueList;
+            List<PlayerDto> playerList;
+            List<TeamDto> teamList;
+            List<LeagueDto> leagueList;
 
             printer.println("List all players in team T2: ");
-            playerList = ejbRequest.getPlayersOfTeam("T2");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersOfTeam("T2");
+            printDtoList(playerList);
             printer.println();
 
-            printer.println("List all teams in league L1: ");
-            teamList = ejbRequest.getTeamsOfLeague("L1");
-            printDetailsList(teamList);
+            printer.println("List all teamDtos in league L1: ");
+            teamList = teamBean.getTeamsOfLeague("L1");
+            printDtoList(teamList);
             printer.println();
 
             printer.println("List all defenders: ");
-            playerList = ejbRequest.getPlayersByPosition("defender");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersByPosition("defender");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List the leagues of player P28: ");
-            leagueList = ejbRequest.getLeaguesOfPlayer("P28");
-            printDetailsList(leagueList);
+            leagueList = leagueBean.getLeaguesOfPlayer("P28");
+            printDtoList(leagueList);
             printer.println();
 
         } catch (Exception ex) {
@@ -210,87 +223,87 @@ public class MainServlet extends HttpServlet {
 
     private void getMoreInfo() {
         try {
-            LeagueDetails leagueDetails;
-            TeamDetails teamDetails;
-            PlayerDetails playerDetails;
-            List<PlayerDetails> playerList;
-            List<TeamDetails> teamList;
-            List<LeagueDetails> leagueList;
+            LeagueDto leagueDto;
+            TeamDto teamDto;
+            PlayerDto playerDto;
+            List<PlayerDto> playerList;
+            List<TeamDto> teamList;
+            List<LeagueDto> leagueList;
             List<String> sportList;
 
-            printer.println("Details of league L1: ");
-            leagueDetails = ejbRequest.getLeague("L1");
-            printer.println(leagueDetails.toString());
+            printer.println("Dto of league L1: ");
+            leagueDto = leagueBean.getLeague("L1");
+            printer.println(leagueDto.toString());
             printer.println();
 
-            printer.println("Details of team T3: ");
-            teamDetails = ejbRequest.getTeam("T3");
-            printer.println(teamDetails.toString());
+            printer.println("Dto of team T3: ");
+            teamDto = teamBean.getTeam("T3");
+            printer.println(teamDto.toString());
             printer.println();
 
-            printer.println("Details of player P20: ");
-            playerDetails = ejbRequest.getPlayer("P20");
-            printer.println(playerDetails.toString());
+            printer.println("Dto of player P20: ");
+            playerDto = playerBean.getPlayer("P20");
+            printer.println(playerDto.toString());
             printer.println();
 
-            printer.println("List all teams in league L3: ");
-            teamList = ejbRequest.getTeamsOfLeague("L3");
-            printDetailsList(teamList);
+            printer.println("List all teamDtos in league L3: ");
+            teamList = teamBean.getTeamsOfLeague("L3");
+            printDtoList(teamList);
             printer.println();
 
             printer.println("List all players: ");
-            playerList = ejbRequest.getAllPlayers();
-            printDetailsList(playerList);
+            playerList = playerBean.getAllPlayers();
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players not on a team: ");
-            playerList = ejbRequest.getPlayersNotOnTeam();
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersNotOnTeam();
+            printDtoList(playerList);
             printer.println();
 
-            printer.println("Details of Jack Patterson, a power forward: ");
-            playerList = ejbRequest.getPlayersByPositionAndName("power forward", "Jack Patterson");
-            printDetailsList(playerList);
+            printer.println("Dto of Jack Patterson, a power forward: ");
+            playerList = playerBean.getPlayersByPositionAndName("power forward", "Jack Patterson");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players in the city of Truckee: ");
-            playerList = ejbRequest.getPlayersByCity("Truckee");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersByCity("Truckee");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all soccer players: ");
-            playerList = ejbRequest.getPlayersBySport("Soccer");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersBySport("Soccer");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players in league L1: ");
-            playerList = ejbRequest.getPlayersByLeagueId("L1");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersByLeagueId("L1");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players making a higher salary than Ian Carlyle: ");
-            playerList = ejbRequest.getPlayersByHigherSalary("Ian Carlyle");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersByHigherSalary("Ian Carlyle");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players with a salary between 500 and 800: ");
-            playerList = ejbRequest.getPlayersBySalaryRange(500.00, 800.00);
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersBySalaryRange(500.00, 800.00);
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all players of team T5: ");
-            playerList = ejbRequest.getPlayersOfTeam("T5");
-            printDetailsList(playerList);
+            playerList = playerBean.getPlayersOfTeam("T5");
+            printDtoList(playerList);
             printer.println();
 
             printer.println("List all the leagues of player P28: ");
-            leagueList = ejbRequest.getLeaguesOfPlayer("P28");
-            printDetailsList(leagueList);
+            leagueList = leagueBean.getLeaguesOfPlayer("P28");
+            printDtoList(leagueList);
             printer.println();
 
             printer.println("List all the sports of player P28: ");
-            sportList = ejbRequest.getSportsOfPlayer("P28");
-            printDetailsList(sportList);
+            sportList = leagueBean.getSportsOfPlayer("P28");
+            printDtoList(sportList);
             printer.println();
 
         } catch (Exception ex) {
@@ -301,28 +314,28 @@ public class MainServlet extends HttpServlet {
 
     private void matchesAndStandings() {
         try {
-            List<PlayerDetails> playerList;
-            List<TeamDetails> teamList;
-            teamList = ejbRequest.getTeamsOfLeague("L1");
+            List<PlayerDto> playerList;
+            List<TeamDto> teamList;
+            teamList = teamBean.getTeamsOfLeague("L1");
 
-            ejbRequest.addMatch(new Match("M1", "L1", "T1", "T2", 3, 3));
-            ejbRequest.addMatch(new Match("M2", "L1", "T2", "T5", 0, 0));
-            ejbRequest.addMatch(new Match("M3", "L1", "T1", "T5", 2, 3));
-            ejbRequest.addMatch(new Match("M4", "L1", "T5", "T2", 1, 2));
-            ejbRequest.addMatch(new Match("M5", "L1", "T2", "T5", 1, 0));
-            ejbRequest.addMatch(new Match("M6", "L1", "T1", "T5", 2, 2));
-            ejbRequest.addMatch(new Match("M7", "L1", "T5", "T2", 2, 1));
-            ejbRequest.addMatch(new Match("M8", "L1", "T5", "T1", 0, 1));
-            ejbRequest.addMatch(new Match("M9", "L1", "T1", "T5", 1, 3));
+            matchBean.addMatch(new Match("M1", "L1", "T1", "T2", 3, 3));
+            matchBean.addMatch(new Match("M2", "L1", "T2", "T5", 0, 0));
+            matchBean.addMatch(new Match("M3", "L1", "T1", "T5", 2, 3));
+            matchBean.addMatch(new Match("M4", "L1", "T5", "T2", 1, 2));
+            matchBean.addMatch(new Match("M5", "L1", "T2", "T5", 1, 0));
+            matchBean.addMatch(new Match("M6", "L1", "T1", "T5", 2, 2));
+            matchBean.addMatch(new Match("M7", "L1", "T5", "T2", 2, 1));
+            matchBean.addMatch(new Match("M8", "L1", "T5", "T1", 0, 1));
+            matchBean.addMatch(new Match("M9", "L1", "T1", "T5", 1, 3));
 
             printer.println("All matches for team T1:");
-            for (Match m : ejbRequest.getMatchesByTeam("T1")) {
+            for (MatchDto m : matchBean.getMatchesByTeam("T1")) {
                 printer.println(m);
             }
             printer.println();
 
             Map<String, Integer> points = new HashMap<>();
-            for (Match m : ejbRequest.getMatchesByLeague("L1")) {
+            for (MatchDto m : matchBean.getMatchesByLeague("L1")) {
                 int pointsForTeam1 = 0, pointsForTeam2 = 0;
                 if (m.getScoreTeam1() > m.getScoreTeam2())
                     pointsForTeam1 = 3;
@@ -339,7 +352,7 @@ public class MainServlet extends HttpServlet {
             scores.sort((a, b) -> b.getValue() - a.getValue());
 
             for (Map.Entry<String, Integer> e : scores) {
-                for(TeamDetails t : teamList) {
+                for(TeamDto t : teamList) {
                     if(t.getId().equals(e.getKey())) {
                         printer.println(e.getKey() + " - " + t.getName());
                         printer.println("Score: " + e.getValue());
@@ -347,8 +360,8 @@ public class MainServlet extends HttpServlet {
                     }
                 }
                 printer.println("Players for team " + e.getKey());
-                playerList = ejbRequest.getPlayersOfTeam(e.getKey());
-                printDetailsList(playerList);
+                playerList = playerBean.getPlayersOfTeam(e.getKey());
+                printDtoList(playerList);
             }
             printer.println();
 
@@ -361,11 +374,11 @@ public class MainServlet extends HttpServlet {
     private void removeInfo() {
         try {
             printer.println("Removing team T6. ");
-            ejbRequest.removeTeam("T6");
+            teamBean.removeTeam("T6");
             printer.println();
 
             printer.println("Removing player P24 ");
-            ejbRequest.removePlayer("P24");
+            playerBean.removePlayer("P24");
             printer.println();
 
         } catch (Exception ex) {
@@ -374,9 +387,9 @@ public class MainServlet extends HttpServlet {
         }
     }
 
-    private void printDetailsList(List list) {
-        for (Object details : list) {
-            printer.println(details.toString());
+    private void printDtoList(List list) {
+        for (Object Dto : list) {
+            printer.println(Dto.toString());
         }
         printer.println();
     }

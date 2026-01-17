@@ -5,7 +5,7 @@ This example is adapted from the persistence example from https://github.com/ecl
 The tutorial documentation is available at https://jakartaee.github.io/jakartaee-documentation/jakartaee-tutorial/current/persist/persistence-basicexamples/persistence-basicexamples.html#_the_roster_application
 
 Roster League is a simple web application to manage a sports league roster.
-It allows users to create teams, add players, and view team rosters.
+It allows users to create teamDtos, add players, and view teamDto rosters.
 
 The application is built using Jakarta EE technologies including Servlets, JPA, and EJB.
 The purpose of this example is to demonstrate the use of JPA.

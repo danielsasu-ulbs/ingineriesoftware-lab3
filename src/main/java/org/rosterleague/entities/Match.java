@@ -1,12 +1,22 @@
 package org.rosterleague.entities;
 
-public class Match {
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+import java.io.Serializable;
+
+@Entity
+@Table(name = "PERSISTENCE_ROSTER_MATCH")
+public class Match{
     public String matchId;
     public String leagueId;
     public String team1Id;
     public String team2Id;
     public int scoreTeam1;
     public int scoreTeam2;
+
+    public Match() {}
 
     public Match(String matchId, String leagueId, String team1Id, String team2Id, int scoreTeam1, int scoreTeam2) {
         this.matchId = matchId;
@@ -17,6 +27,7 @@ public class Match {
         this.scoreTeam2 = scoreTeam2;
     }
 
+    @Id
     public String getMatchId() {
         return matchId;
     }

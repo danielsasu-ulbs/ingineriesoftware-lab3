@@ -29,7 +29,7 @@ public class Player implements Serializable {
     private String name;
     private String position;
     private double salary;
-    private Collection<Team> teams;
+    private Collection<Team> team;
         
     /** Creates a new instance of Player */
     public Player() {
@@ -77,19 +77,19 @@ public class Player implements Serializable {
 
     @ManyToMany(mappedBy="players")
     public Collection<Team> getTeams() {
-        return teams;
+        return team;
     }
 
-    public void setTeams(Collection<Team> teams) {
-        this.teams = teams;
+    public void setTeams(Collection<Team> teamDetails) {
+        this.team = teamDetails;
     }
     
-    public void addTeam(Team team) {
-        this.getTeams().add(team);
+    public void addTeam(Team teamDetails) {
+        this.getTeams().add(teamDetails);
     }
     
-    public void dropTeam(Team team) {
-        this.getTeams().remove(team);
+    public void dropTeam(Team teamDetails) {
+        this.getTeams().remove(teamDetails);
     }
     
 }

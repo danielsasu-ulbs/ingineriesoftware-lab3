@@ -35,7 +35,7 @@ public class Team implements Serializable {
     private Collection<Player> players;
     private League league;
     
-    /** Creates a new instance of Team */
+    /** Creates a new instance of TeamDto */
     public Team() {
     }
     
