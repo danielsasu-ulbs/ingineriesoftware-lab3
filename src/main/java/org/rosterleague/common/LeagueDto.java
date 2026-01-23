@@ -16,13 +16,13 @@ public class LeagueDto implements Serializable {
     private final String id;
     private Collection<TeamDto> teamDtos = new ArrayList<>();
 
-    public LeagueDto(String name, String sport, String id) {
+    public LeagueDto(String id, String name, String sport) {
         this.name = name;
         this.sport = sport;
         this.id = id;
     }
 
-    public LeagueDto(String name, String sport, String id, Collection<TeamDto> teamDtos) {
+    public LeagueDto(String id, String name, String sport, Collection<TeamDto> teamDtos) {
         this.name = name;
         this.sport = sport;
         this.id = id;

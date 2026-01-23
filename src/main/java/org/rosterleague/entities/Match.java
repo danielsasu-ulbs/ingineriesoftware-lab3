@@ -18,6 +18,30 @@ public class Match{
 
     public Match() {}
 
+    public void setMatchId(String matchId) {
+        this.matchId = matchId;
+    }
+
+    public void setLeagueId(String leagueId) {
+        this.leagueId = leagueId;
+    }
+
+    public void setTeam1Id(String team1Id) {
+        this.team1Id = team1Id;
+    }
+
+    public void setTeam2Id(String team2Id) {
+        this.team2Id = team2Id;
+    }
+
+    public void setScoreTeam1(int scoreTeam1) {
+        this.scoreTeam1 = scoreTeam1;
+    }
+
+    public void setScoreTeam2(int scoreTeam2) {
+        this.scoreTeam2 = scoreTeam2;
+    }
+
     public Match(String matchId, String leagueId, String team1Id, String team2Id, int scoreTeam1, int scoreTeam2) {
         this.matchId = matchId;
         this.leagueId = leagueId;

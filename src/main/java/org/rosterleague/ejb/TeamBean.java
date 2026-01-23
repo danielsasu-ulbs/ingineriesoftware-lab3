@@ -55,8 +55,8 @@ public class TeamBean {
         TeamDto teamDetails;
 
         try {
-            TeamDto teamDto = em.find(TeamDto.class, teamId);
-            teamDetails = new TeamDto(teamDto.getId(), teamDto.getName(), teamDto.getCity());
+            Team team = em.find(Team.class, teamId);
+            teamDetails = new TeamDto(team.getId(), team.getName(), team.getCity());
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
